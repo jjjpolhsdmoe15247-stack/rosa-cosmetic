@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pink Up - Productos de Belleza</title>
+    <!-- Carga de Tailwind CSS CDN --><script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Definición de la fuente Inter y estilos base */
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #ffe4e6; /* Un rosa muy claro para el fondo */
+            margin: 0;
+            padding: 0;
+        }
+
+        /* Estilo para el mensaje/modal de compra */
+        .purchase-message {
+            position: fixed;
+            top: 1rem;
+            right: 1rem;
+            background-color: #f43f5e; /* Rojo frambuesa */
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border-radius: 0.5rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            opacity: 0;
+            transition: opacity 0.5s ease-in-out;
+            z-index: 1000;
+        }
+
+        .purchase-message.show {
+            opacity: 1;
+        }
+    </style>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'pink-up-primary': '#f43f5e',   /* Rosa fuerte/Frambuesa */
+                        'pink-up-accent': '#ec4899',    /* Magenta brillante */
+                        'pink-up-light': '#ffe4e6',     /* Rosa muy claro */
+                    }
+                }
+            }
+        }
+
+        // Definición de los productos con las URLs de las imágenes generadas
+        const products = [
+            { id: 1, name: "Sombra de Ojos 'Aurora'", price: 199.50, imageUrl: "https://generative-ai.google.com/api/part?req=image/png&image_content=AI_Generated_Image_2024-05-24-11-20-33-066Z_IDmP2u.png" },
+            { id: 2, name: "Labial Líquido Mate 'Kiss'", price: 145.00, imageUrl: "https://generative-ai.google.com/api/part?req=image/png&image_content=AI_Generated_Image_2024-05-24-11-21-48-261Z_dY66kE.png" },
+            { id: 3, name: "Base de Maquillaje HD", price: 280.90, imageUrl: "https://generative-ai.google.com/api/part?req=image/png&image_content=AI_Generated_Image_2024-05-24-11-22-26-444Z_qR3kS6.png" },
+            { id: 4, name: "Iluminador Glow Up", price: 175.00, imageUrl: "https://generative-ai.google.com/api/part?req=image/png&image_content=AI_Generated_Image_2024-05-24-11-23-01-385Z_QoE5kG.png" },
+            { id: 5, name: "Delineador en Gel Negro", price: 99.90, imageUrl: "https://generative-ai.google.com/api/part?req=image/png&image_content=AI_Generated_Image_2024-05-24-11-23-45-779Z_tqYtT1.png" },
+            { id: 6, name: "Set de Brochas Esenciales", price: 350.00, imageUrl: "https://generative-ai.google.com/api/part?req=image/png&image_content=AI_Generated_Image_2024-05-24-11-24-22-680Z_nO2vS1.png" }
+        ];
+
+        /**
+         * Muestra un mensaje temporal de confirmación de compra.
+         * @param {string} productName Nombre del producto comprado.
+         */
+        function showPurchaseMessage(productName) {
+            const messageElement = document.getElementById('purchase-message');
+            messageElement.textContent = `¡"${productName}" añadido al carrito!`;
+            messageElement.classList.add('show');
+
+            // Ocultar el mensaje después de 3 segundos
+            setTimeout(() => {
+                messageElement.classList.remove('show');
+            }, 3000);
+        }
+
+        /**
+         * Renderiza dinámicamente las tarjetas de producto.
+         */
+        window.onload = function() {
+            const container = document.getElementById('product-container');
+            
+            products.forEach(product => {
+                const cardHtml = `
+                    <div class="bg-white p-6 shadow-xl hover:shadow-2xl transition-all duration-300 rounded-xl flex flex-col items-center border border-pink-200">
+                        <!-- Imagen del producto --><img src="${product.imageUrl}" 
+                             onerror="this.onerror=null;this.src='https://placehold.co/400x400/f43f5e/FFFFFF?text=Pink+Up'"
+                             alt="Imagen de ${product.name}" 
+                             class="w-full h-auto object-cover rounded-lg mb-4 aspect-square">
+                        
+                        <!-- Nombre del producto --><h3 class="text-xl font-bold text-gray-800 mb-2 text-center">${product.name}</h3>
+                        
+                        <!-- Precio --><p class="text-3xl font-extrabold text-pink-up-primary mb-4">$${product.price.toFixed(2)}</p>
+                        
+                        <!-- Botón de Compra --><button onclick="showPurchaseMessage('${product.name}')"
+                                class="w-full py-3 px-6 bg-pink-up-accent text-white font-semibold rounded-full shadow-md hover:bg-pink-700 transition-colors duration-200 uppercase tracking-widest transform hover:scale-105">
+                            Comprar
+                        </button>
+                    </div>
+                `;
+                container.innerHTML += cardHtml;
+            });
+        };
+    </script>
+</head>
+<body>
+
+    <!-- Mensaje de Compra (Custom Modal) --><div id="purchase-message" class="purchase-message"></div>
+
+    <!-- Encabezado y Navegación --><header class="bg-white shadow-lg sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
+            <h1 class="text-4xl font-black text-pink-up-primary tracking-tighter">
+                Pink Up <span class="text-pink-up-accent">Store</span>
+            </h1>
+            <nav>
+                <a href="#" class="text-gray-700 hover:text-pink-up-accent mx-3 font-medium hidden sm:inline">Inicio</a>
+                <a href="#" class="text-gray-700 hover:text-pink-up-accent mx-3 font-medium hidden sm:inline">Novedades</a>
+                <a href="#" class="text-pink-up-accent border-2 border-pink-up-accent py-2 px-4 rounded-full hover:bg-pink-up-primary hover:text-white transition-colors duration-200 font-bold">
+                    <svg class="w-5 h-5 inline mr-1" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path d="M3 1a1 1 0 000 2h1.22l.305 1.25H4a1 1 0 001 1h12a1 1 0 00.926-.622l.666-1.332A1 1 0 0017 3H5.79l-.21-1.049A1 1 0 004.5 1H3zm14 7H5.2l.628 2H16a1 1 0 01.958.748L18 13H4a1 1 0 00-1 1v1a1 1 0 001 1h12a1 1 0 001-1v-1a1 1 0 00-1-1H5.79l-.21-1.049A1 1 0 004.5 1H3z" clip-rule="evenodd" fill-rule="evenodd"></path></svg>
+                    Carrito
+                </a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Sección Principal de Productos --><main class="max-w-7xl mx-auto py-12 px-4 sm:px-6 lg:px-8">
+        <h2 class="text-5xl font-extrabold text-center text-pink-up-accent mb-12">
+            Nuestros Favoritos
+        </h2>
+
+        <!-- Contenedor de la Rejilla de Productos --><div id="product-container" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+            <!-- Las tarjetas de producto se insertarán aquí mediante JavaScript --></div>
+    </main>
+
+    <!-- Pie de Página --><footer class="bg-pink-up-primary mt-12 py-6">
+        <div class="max-w-7xl mx-auto text-center text-white">
+            <p>&copy; 2024 Pink Up. Todos los derechos reservados.</p>
+            <p class="text-sm mt-2">Hecho con amor y mucho color rosa.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
